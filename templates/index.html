@@ -1,0 +1,809 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lập trình Python nâng cao</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Chart.js & Plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <!-- Top Header Banner -->
+    <header class="app-header shadow-sm">
+        <div class="container-fluid px-4 py-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+                <div class="brand-group">
+                    <h1 class="h4 mb-0 fw-bold text-slate-800">ĐỒ ÁN CUỐI KỲ LẬP TRÌNH PYTHON NÂNG CAO</h1>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <span
+                        class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 mb-1 font-monospace">
+                        Sinh viên thực hiện: Lê Mạnh Nhất | Lớp: 25CKDL | MSSV: 310525027
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs Bar -->
+        <div class="header-nav border-top">
+            <div class="container-fluid px-4">
+                <ul class="nav nav-tabs border-bottom-0 main-tabs" id="portalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="tab1-nav" data-bs-toggle="tab" data-bs-target="#tab1-pane"
+                            type="button" role="tab">
+                            <i class="bi bi-radioactive text-primary me-2"></i>
+                            <strong>Tab 1:</strong> Chuyển động Brown
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab2-nav" data-bs-toggle="tab" data-bs-target="#tab2-pane"
+                            type="button" role="tab">
+                            <i class="bi bi-graph-up-arrow text-success me-2"></i>
+                            <strong>Tab 2:</strong> Cổ phiếu ABC-23
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab3-nav" data-bs-toggle="tab" data-bs-target="#tab3-pane"
+                            type="button" role="tab">
+                            <i class="bi bi-heart-pulse-fill text-danger me-2"></i>
+                            <strong>Tab 3:</strong> Hồi quy Sức khỏe
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="tab4-nav" data-bs-toggle="tab" data-bs-target="#tab4-pane"
+                            type="button" role="tab">
+                            <i class="bi bi-bar-chart-line-fill text-info me-2"></i>
+                            <strong>Tab 4:</strong> Vĩ mô GDP & Lạm phát
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container Panes -->
+    <main class="container-fluid px-4 py-4">
+        <div class="tab-content" id="portalTabContent">
+
+            <!-- ======================================================= -->
+            <!-- TAB 1: CHUYỂN ĐỘNG BROWN (BROWNIAN MOTION)             -->
+            <!-- ======================================================= -->
+            <div class="tab-pane fade show active" id="tab1-pane" role="tabpanel">
+                <div class="row g-4">
+                    <!-- Right: Recorded Video & Theory Guide -->
+                    <div class="col-lg-5">
+                        <div class="d-flex flex-column gap-4">
+                            <!-- Video Card -->
+                            <div class="card shadow-sm border-0 rounded-3">
+                                <div class="card-header bg-white py-3">
+                                    <h3 class="card-title h6 mb-0 fw-bold">
+                                        <i class="bi bi-camera-video-fill text-danger me-2"></i>Video Thực Nghiệm Mô
+                                        Phỏng
+                                    </h3>
+                                </div>
+                                <div class="card-body p-3">
+                                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden bg-black shadow-sm">
+                                        <video controls playsinline preload="metadata" class="w-100 h-100">
+                                            <source src="/static/video/brownian_motion.mp4" type="video/mp4">
+                                            Trình duyệt không hỗ trợ thẻ video HTML5.
+                                        </video>
+                                    </div>
+                                    <small class="text-muted d-block mt-2 text-center">
+                                        File video mô phỏng kết xuất từ thư viện vật lý Python
+                                    </small>
+                                </div>
+                            </div>
+
+                            <!-- Observation Guide -->
+                            <div class="card shadow-sm border-0 rounded-3">
+                                <div class="card-header bg-white py-3">
+                                    <h3 class="card-title h6 mb-0 fw-bold">
+                                        <i class="bi bi-journal-text text-primary me-2"></i>Nguyên Lý Quan Sát Trọng Tâm
+                                    </h3>
+                                </div>
+                                <div class="card-body">
+                                    <ol class="list-group list-group-numbered list-group-flush small">
+                                        <li
+                                            class="list-group-item d-flex justify-content-between align-items-start px-0 border-0 mb-2">
+                                            <div class="ms-2 me-auto">
+                                                <div class="fw-bold text-dark">Quỹ đạo ngẫu nhiên (Random Walk)</div>
+                                                Từng hạt di chuyển hỗn loạn theo đường gấp khúc zigzag, hướng di chuyển
+                                                thay đổi liên tục do va chạm nhiệt ngẫu nhiên.
+                                            </div>
+                                        </li>
+                                        <li
+                                            class="list-group-item d-flex justify-content-between align-items-start px-0 border-0 mb-2">
+                                            <div class="ms-2 me-auto">
+                                                <div class="fw-bold text-dark">Va chạm đàn hồi thành hộp</div>
+                                                Các hạt phản xạ đối xứng khi chạm các cạnh biên của hộp kín và bảo toàn
+                                                động lượng tổng thể.
+                                            </div>
+                                        </li>
+                                        <li
+                                            class="list-group-item d-flex justify-content-between align-items-start px-0 border-0">
+                                            <div class="ms-2 me-auto">
+                                                <div class="fw-bold text-dark">Hiện tượng khuếch tán Fick</div>
+                                                Theo thời gian, mật độ phân bố của các hạt có xu hướng lan tỏa đều trong
+                                                toàn bộ thể tích không gian giới hạn.
+                                            </div>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================================= -->
+            <!-- TAB 2: CỔ PHIẾU ABC-23 (STOCK DASHBOARD)               -->
+            <!-- ======================================================= -->
+            <div class="tab-pane fade" id="tab2-pane" role="tabpanel">
+                <!-- Module 1: Filters & Controls -->
+                <div class="card shadow-sm border-0 rounded-3 mb-4">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h2 class="h6 mb-0 fw-bold text-slate-800">
+                            <i class="bi bi-sliders text-success me-2"></i>Bộ Lọc Dữ Liệu & Thông Số Phân Tích
+                        </h2>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-secondary" id="stock-btn-reset">
+                                <i class="bi bi-arrow-counterclockwise me-1"></i>Đặt lại
+                            </button>
+                            <a class="btn btn-sm btn-success" id="stock-btn-export" href="/api/stock/export"
+                                target="_blank">
+                                <i class="bi bi-download me-1"></i>Xuất CSV đã lọc
+                            </a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <!-- Day range -->
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Khoảng ngày: Ngày <span id="lbl-day-min"
+                                        class="text-primary fw-bold">1</span> – <span id="lbl-day-max"
+                                        class="text-primary fw-bold">365</span></label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="number" class="form-control form-control-sm" id="stock-day-min" min="1"
+                                        max="365" value="1" style="width: 80px;">
+                                    <span class="text-muted">đến</span>
+                                    <input type="number" class="form-control form-control-sm" id="stock-day-max" min="1"
+                                        max="365" value="365" style="width: 80px;">
+                                </div>
+                            </div>
+
+                            <!-- Price range -->
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Khoảng giá đóng cửa (VNĐ):</label>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="number" class="form-control form-control-sm" id="stock-price-min"
+                                        value="0" step="500" style="width: 100px;">
+                                    <span class="text-muted">đến</span>
+                                    <input type="number" class="form-control form-control-sm" id="stock-price-max"
+                                        value="100000" step="500" style="width: 100px;">
+                                </div>
+                            </div>
+
+                            <!-- Status filter -->
+                            <div class="col-md-4">
+                                <label class="form-label small fw-semibold">Trạng thái phiên giao dịch:</label>
+                                <select class="form-select form-select-sm" id="stock-filter-status">
+                                    <option value="Tất cả">Tất cả trạng thái</option>
+                                    <option value="Tăng giá (gồm trần)">Tăng giá (gồm trần)</option>
+                                    <option value="Giảm giá (gồm sàn)">Giảm giá (gồm sàn)</option>
+                                    <option value="Tăng">Tăng thường</option>
+                                    <option value="Giảm">Giảm thường</option>
+                                    <option value="Tăng trần">Tăng trần (+10%)</option>
+                                    <option value="Giảm sàn">Giảm sàn (-10%)</option>
+                                    <option value="Đứng giá">Đứng giá (0%)</option>
+                                </select>
+                            </div>
+
+                            <!-- MA Window & Visual Switches -->
+                            <div class="col-md-3">
+                                <label class="form-label small fw-semibold">Chu kỳ Moving Average (MA): <span
+                                        id="lbl-ma-window" class="text-primary fw-bold">14</span> ngày</label>
+                                <input type="range" class="form-range" id="stock-ma-window" min="3" max="50" value="14">
+                            </div>
+
+                            <!-- Inspect day -->
+                            <div class="col-md-3">
+                                <label class="form-label small fw-semibold">Xem chi tiết 7 phiên ngày: <span
+                                        id="lbl-inspect-day" class="text-primary fw-bold">Ngày 2</span></label>
+                                <input type="range" class="form-range" id="stock-inspect-day" min="1" max="365"
+                                    value="2">
+                            </div>
+
+                            <!-- Chart options -->
+                            <div class="col-md-6 d-flex align-items-center gap-4 pt-3">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="stock-toggle-ma" checked>
+                                    <label class="form-check-label small" for="stock-toggle-ma">Đường MA</label>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="stock-toggle-band" checked>
+                                    <label class="form-check-label small" for="stock-toggle-band">Dải biên độ Trần /
+                                        Sàn</label>
+                                </div>
+                                <button class="btn btn-primary btn-sm ms-auto px-4" id="stock-btn-apply">
+                                    <i class="bi bi-filter me-1"></i> Áp dụng bộ lọc
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 2: KPI Cards -->
+                <div class="row g-3 mb-4" id="stock-kpi-container">
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                            <span class="kpi-label">Số ngày khớp lọc</span>
+                            <div class="kpi-value text-dark" id="kpi-total-days">365 ngày</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                            <span class="kpi-label">Giá đóng cửa cuối kỳ</span>
+                            <div class="kpi-value text-primary" id="kpi-end-price">--</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                            <span class="kpi-label">Hiệu suất cả kỳ</span>
+                            <div class="kpi-value" id="kpi-period-return">--%</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                            <span class="kpi-label">Cao nhất / Thấp nhất</span>
+                            <div class="kpi-value text-info" id="kpi-high-low">-- / --</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                            <span class="kpi-label">Giá đóng cửa TB</span>
+                            <div class="kpi-value text-secondary" id="kpi-mean-price">--</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                            <span class="kpi-label">Độ biến động TB (Std)</span>
+                            <div class="kpi-value text-danger" id="kpi-volatility">--%</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                            <span class="kpi-label">Tăng / Giảm / Đứng</span>
+                            <div class="kpi-value text-dark" id="kpi-up-down-flat">-- / -- / --</div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                            <span class="kpi-label">Phiên Trần / Sàn</span>
+                            <div class="kpi-value text-purple" id="kpi-ceil-floor">-- / --</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 3: Charts -->
+                <div class="row g-4 mb-4">
+                    <div class="col-lg-8">
+                        <div class="card shadow-sm border-0 rounded-3 h-100">
+                            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                                <h3 class="card-title h6 mb-0 fw-bold">
+                                    <i class="bi bi-graph-up text-primary me-2"></i>Đường Giá Cổ Phiếu ABC, Đường MA &
+                                    Dải Biên Độ
+                                </h3>
+                                <span class="badge bg-light text-dark font-monospace" id="stock-chart-meta">365
+                                    ngày</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container" style="position: relative; height:340px;">
+                                    <canvas id="stockPriceChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="d-flex flex-column gap-3 h-100">
+                            <!-- 7-Session Intraday Chart -->
+                            <div class="card shadow-sm border-0 rounded-3 flex-fill">
+                                <div class="card-header bg-white py-2">
+                                    <h3 class="card-title small mb-0 fw-bold">
+                                        <i class="bi bi-clock-history text-warning me-2"></i>Dao Động 7 Phiên Trong Ngày
+                                    </h3>
+                                </div>
+                                <div class="card-body p-2">
+                                    <div class="chart-container" style="position: relative; height:150px;">
+                                        <canvas id="stockSessionChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Return Distribution Chart -->
+                            <div class="card shadow-sm border-0 rounded-3 flex-fill">
+                                <div class="card-header bg-white py-2">
+                                    <h3 class="card-title small mb-0 fw-bold">
+                                        <i class="bi bi-bar-chart-fill text-info me-2"></i>Phân Phối Biến Động (%)
+                                    </h3>
+                                </div>
+                                <div class="card-body p-2">
+                                    <div class="chart-container" style="position: relative; height:150px;">
+                                        <canvas id="stockReturnChart"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Module 4: Data Table -->
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h3 class="card-title h6 mb-0 fw-bold">
+                            <i class="bi bi-table text-secondary me-2"></i>Bảng Dữ Liệu Chi Tiết (Hiển thị tối đa 60
+                            dòng đầu)
+                        </h3>
+                        <span class="badge bg-primary-subtle text-primary border" id="stock-table-count">Đang
+                            tải...</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 400px;">
+                            <table class="table table-hover table-striped align-middle mb-0 font-monospace small"
+                                id="stock-data-table">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th>Ngày</th>
+                                        <th>Tham chiếu</th>
+                                        <th>Mở cửa</th>
+                                        <th>Cao nhất</th>
+                                        <th>Thấp nhất</th>
+                                        <th>Đóng cửa</th>
+                                        <th>Giá TB</th>
+                                        <th>Biến động %</th>
+                                        <th>Biên độ %</th>
+                                        <th>Trạng thái</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Rendered dynamically by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================================= -->
+            <!-- TAB 3: HỒI QUY SỨC KHỎE & CHOLESTEROL (HEALTH)           -->
+            <!-- ======================================================= -->
+            <div class="tab-pane fade" id="tab3-pane" role="tabpanel">
+                <div class="row g-4">
+                    <!-- Left: BMI Calculator & Health Status -->
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm border-0 rounded-3 h-100">
+                            <div class="card-header bg-white py-3">
+                                <h2 class="h6 mb-0 fw-bold text-slate-800">
+                                    <i class="bi bi-person-standing text-primary me-2"></i>1. Đánh Giá Thể Trạng & Chỉ
+                                    Số BMI (WHO)
+                                </h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label small fw-semibold">Chiều cao (cm): <span
+                                                id="lbl-bmi-height" class="text-primary fw-bold">170 cm</span></label>
+                                        <input type="range" class="form-range" id="bmi-height" min="120" max="220"
+                                            step="0.5" value="170">
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label small fw-semibold">Cân nặng (kg): <span
+                                                id="lbl-bmi-weight" class="text-primary fw-bold">65 kg</span></label>
+                                        <input type="range" class="form-range" id="bmi-weight" min="30" max="160"
+                                            step="0.5" value="65">
+                                    </div>
+                                </div>
+
+                                <!-- BMI Display Box -->
+                                <div class="p-3 rounded-3 bg-light border mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <span class="text-muted small">Chỉ số khối cơ thể (BMI):</span>
+                                        <span class="badge" id="bmi-badge-cat">Bình thường</span>
+                                    </div>
+                                    <div class="display-6 fw-bold text-success mb-2" id="bmi-val-display">22.49 <span
+                                            class="fs-6 text-muted fw-normal">kg/m²</span></div>
+                                    <div class="small text-muted mb-2">Nguy cơ phát triển bệnh: <strong
+                                            id="bmi-val-risk" class="text-dark">Trung bình</strong></div>
+
+                                    <!-- Gradient BMI Gauge Bar -->
+                                    <div class="bmi-gauge-track position-relative my-3 rounded-pill">
+                                        <div class="bmi-gauge-marker position-absolute" id="bmi-gauge-pin"
+                                            style="left: 32%;"></div>
+                                    </div>
+                                    <div class="d-flex justify-content-between small text-muted font-monospace"
+                                        style="font-size: 11px;">
+                                        <span>12 (Gầy)</span>
+                                        <span>18.5</span>
+                                        <span>25</span>
+                                        <span>30</span>
+                                        <span>35</span>
+                                        <span>40+ (Béo phì)</span>
+                                    </div>
+                                </div>
+
+                                <!-- Health Advice -->
+                                <div class="alert alert-info py-2 px-3 small mb-0" id="bmi-advice-box">
+                                    <i class="bi bi-info-circle-fill me-1"></i>
+                                    <span id="bmi-advice-text">Thể trạng lý tưởng! Tiếp tục duy trì chế độ ăn lành mạnh
+                                        và thể dục đều đặn.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Cholesterol Regression Predictor -->
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm border-0 rounded-3 h-100">
+                            <div class="card-header bg-white py-3">
+                                <h2 class="h6 mb-0 fw-bold text-slate-800">
+                                    <i class="bi bi-calculator text-danger me-2"></i>2. Phỏng Đoán Nồng Độ Cholesterol
+                                    (Mô Hình Hồi Quy)
+                                </h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-3 mb-3">
+                                    <div class="col-sm-4">
+                                        <label class="form-label small fw-semibold">Chiều cao (cm):</label>
+                                        <input type="number" class="form-control form-control-sm" id="pred-height"
+                                            value="170" step="0.5">
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label class="form-label small fw-semibold">Cân nặng (kg):</label>
+                                        <input type="number" class="form-control form-control-sm" id="pred-weight"
+                                            value="65" step="0.5">
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <label class="form-label small fw-semibold">Tuổi (năm):</label>
+                                        <input type="number" class="form-control form-control-sm" id="pred-age"
+                                            value="40" min="10" max="100">
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-primary w-100 btn-sm mb-3" id="btn-predict-chol">
+                                    <i class="bi bi-calculator-fill me-1"></i> Tính toán & Dự đoán Cholesterol
+                                </button>
+
+                                <!-- Prediction Result Box -->
+                                <div class="p-3 rounded-3 bg-light border" id="pred-result-card">
+                                    <div class="text-muted small mb-1">Bước 1: BMI suy ra từ Chiều cao & Cân nặng:</div>
+                                    <div class="fw-bold fs-6 text-dark mb-2" id="pred-bmi-step">BMI = 22.49 kg/m² (Bình
+                                        thường)</div>
+
+                                    <div class="text-muted small mb-1">Bước 2: Dự đoán nồng độ Cholesterol (Mô hình Hồi
+                                        quy 2 biến):</div>
+                                    <div class="display-5 fw-bold text-primary my-1" id="pred-chol-val">
+                                        3.371 <span class="fs-6 text-muted fw-normal">mmol/L</span>
+                                    </div>
+
+                                    <div class="small text-muted border-top pt-2 mt-2" style="line-height: 1.6;">
+                                        Công thức: <code
+                                            id="pred-eq-text">chol = 0.4555 + 0.0541*age + 0.0334*bmi</code><br>
+                                        Độ chính xác mô hình: <b>R² = <span id="pred-r2">0.8815</span></b> (RMSE = <span
+                                            id="pred-rmse">0.2806</span>)
+                                    </div>
+
+                                    <!-- Extrapolation Alert -->
+                                    <div class="alert alert-warning py-2 px-3 small mt-3 mb-0 d-none"
+                                        id="pred-extrap-alert">
+                                        <i class="bi bi-exclamation-triangle-fill me-1"></i>
+                                        <span id="pred-extrap-msg"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom: Training Dataset & Scatter Charts -->
+                    <div class="col-12">
+                        <div class="card shadow-sm border-0 rounded-3">
+                            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                                <h3 class="card-title h6 mb-0 fw-bold">
+                                    <i class="bi bi-scatter-chart text-info me-2"></i>Biểu Đồ Tương Quan & Tập Huấn
+                                    Luyện (health.csv)
+                                </h3>
+                                <span class="badge bg-light text-dark">18 mẫu quan sát</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="row g-4">
+                                    <div class="col-md-6">
+                                        <h4 class="small fw-bold text-center text-muted mb-2">Tương quan: Tuổi (Age) vs
+                                            Cholesterol</h4>
+                                        <div class="chart-container" style="position: relative; height: 260px;">
+                                            <canvas id="healthAgeChart"></canvas>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4 class="small fw-bold text-center text-muted mb-2">Tương quan: Chỉ số BMI vs
+                                            Cholesterol</h4>
+                                        <div class="chart-container" style="position: relative; height: 260px;">
+                                            <canvas id="healthBmiChart"></canvas>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================================================= -->
+            <!-- TAB 4: THỐNG KÊ GDP & LẠM PHÁT VIỆT NAM (MACRO)        -->
+            <!-- ======================================================= -->
+            <div class="tab-pane fade" id="tab4-pane" role="tabpanel">
+                <!-- Source Control Card -->
+                <div class="card shadow-sm border-0 rounded-3 mb-4">
+                    <div
+                        class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <h2 class="h6 mb-0 fw-bold text-slate-800">
+                            <i class="bi bi-database-fill text-info me-2"></i>Nguồn Dữ Liệu Kinh Tế Vĩ Mô & Khám Phá CSV
+                        </h2>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-primary" id="macro-btn-load-default">
+                                <i class="bi bi-arrow-repeat me-1"></i>Nạp Dữ liệu VN (1985–2024)
+                            </button>
+                            <label class="btn btn-sm btn-outline-secondary mb-0">
+                                <i class="bi bi-upload me-1"></i>Tải CSV tùy ý
+                                <input type="file" id="macro-csv-file" accept=".csv" class="d-none">
+                            </label>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Macro Overview KPIs -->
+                        <div class="row g-3" id="macro-kpi-container">
+                            <div class="col-6 col-md-3">
+                                <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                                    <span class="kpi-label">Số năm quan sát</span>
+                                    <div class="kpi-value text-dark" id="macro-kpi-years">40 năm</div>
+                                    <small class="text-muted" style="font-size: 11px;">1985 – 2024</small>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                                    <span class="kpi-label">Tăng trưởng GDP Trung Bình</span>
+                                    <div class="kpi-value text-primary" id="macro-kpi-gdp-mean">6.42%</div>
+                                    <small class="text-muted" style="font-size: 11px;">Độ lệch chuẩn: ±1.8%</small>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                                    <span class="kpi-label">Lạm phát Trung Bình</span>
+                                    <div class="kpi-value text-danger" id="macro-kpi-inf-mean">5.85%</div>
+                                    <small class="text-muted" style="font-size: 11px;">Giai đoạn 1996 – 2024</small>
+                                </div>
+                            </div>
+                            <div class="col-6 col-md-3">
+                                <div class="kpi-card p-3 rounded-3 bg-white shadow-sm border">
+                                    <span class="kpi-label">Tương quan Pearson r</span>
+                                    <div class="kpi-value text-secondary" id="macro-kpi-pearson">-0.144</div>
+                                    <small class="text-muted" style="font-size: 11px;">Tương quan rất yếu (p >
+                                        0.05)</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Macro Themes Tabs -->
+                <div class="card shadow-sm border-0 rounded-3 mb-4">
+                    <div class="card-header bg-white p-0">
+                        <ul class="nav nav-tabs card-header-tabs m-0 px-3 pt-2" id="macroSubTabs" role="tablist">
+                            <li class="nav-item">
+                                <button class="nav-link active small fw-bold" data-bs-toggle="tab"
+                                    data-bs-target="#mtheme1">
+                                    1. Xu hướng Lịch sử (1985–2024)
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link small fw-bold" data-bs-toggle="tab" data-bs-target="#mtheme2">
+                                    2. Tương quan GDP vs Lạm phát
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link small fw-bold" data-bs-toggle="tab" data-bs-target="#mtheme3">
+                                    3. Phân tích Theo Chu kỳ
+                                </button>
+                            </li>
+                            <li class="nav-item">
+                                <button class="nav-link small fw-bold" data-bs-toggle="tab" data-bs-target="#mtheme4">
+                                    4. Bản đồ 4 Trạng thái Vĩ mô
+                                </button>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="card-body">
+                        <div class="tab-content" id="macroSubTabsContent">
+                            <!-- Theme 1: Historical Trend -->
+                            <div class="tab-pane fade show active" id="mtheme1">
+                                <h3 class="h6 fw-bold mb-3">Biểu Đồ Xu Hướng Tăng Trưởng GDP & Lạm Phát Việt Nam</h3>
+                                <div class="chart-container" style="position: relative; height: 350px;">
+                                    <canvas id="macroTrendChart"></canvas>
+                                </div>
+                                <div class="mt-3 p-3 bg-light rounded-3 small">
+                                    <strong>Các mốc lịch sử nổi bật:</strong>
+                                    <div class="d-flex flex-wrap gap-2 mt-2" id="macro-milestone-badges">
+                                        <!-- Rendered by JS -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme 2: Correlation Scatter -->
+                            <div class="tab-pane fade" id="mtheme2">
+                                <h3 class="h6 fw-bold mb-3">Tương Quan Phân Tán (Scatter) GDP vs Lạm Phát & Đường Hồi
+                                    Quy</h3>
+                                <div class="chart-container" style="position: relative; height: 350px;">
+                                    <canvas id="macroScatterChart"></canvas>
+                                </div>
+                                <div class="mt-3 small text-muted">
+                                    Đường hồi quy phản ánh mối tương quan nghịch biến nhẹ nhưng không có ý nghĩa thống
+                                    kê tuyến tính mạnh mẽ (r ≈ -0.144). Lạm phát của Việt Nam phụ thuộc nhiều vào cú sốc
+                                    cung cầu hàng hóa quốc tế và chu kỳ tiền tệ hơn là mức tăng trưởng thuần túy.
+                                </div>
+                            </div>
+
+                            <!-- Theme 3: Economic Cycles -->
+                            <div class="tab-pane fade" id="mtheme3">
+                                <h3 class="h6 fw-bold mb-3">So Sánh Trung Bình & Độ Lệch Chuẩn Qua Các Chu Kỳ Kinh Tế
+                                </h3>
+                                <div class="row g-4">
+                                    <div class="col-md-7">
+                                        <div class="chart-container" style="position: relative; height: 300px;">
+                                            <canvas id="macroPeriodChart"></canvas>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-5">
+                                        <div class="table-responsive">
+                                            <table class="table table-bordered table-sm small">
+                                                <thead class="table-light">
+                                                    <tr>
+                                                        <th>Thời kỳ</th>
+                                                        <th>GDP TB (%)</th>
+                                                        <th>LP TB (%)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td><strong>1985–1995:</strong> Đổi Mới</td>
+                                                        <td>6.85%</td>
+                                                        <td>--</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><strong>1996–2003:</strong> Hậu Á Châu</td>
+                                                        <td>6.89%</td>
+                                                        <td>3.78%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><strong>2004–2011:</strong> Tăng nóng & Bất ổn</td>
+                                                        <td>6.54%</td>
+                                                        <td>12.21%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><strong>2012–2019:</strong> Ổn định vĩ mô</td>
+                                                        <td>6.53%</td>
+                                                        <td>3.45%</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td><strong>2020–2024:</strong> COVID & Phục hồi</td>
+                                                        <td>5.24%</td>
+                                                        <td>3.12%</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Theme 4: 4 Macro Regimes -->
+                            <div class="tab-pane fade" id="mtheme4">
+                                <div class="row g-3 align-items-center mb-3">
+                                    <div class="col-md-5">
+                                        <label class="form-label small fw-semibold">Ngưỡng GDP mục tiêu: <span
+                                                id="lbl-macro-gdp-thresh"
+                                                class="text-primary fw-bold">6.5%</span></label>
+                                        <input type="range" class="form-range" id="macro-gdp-thresh" min="4.0" max="8.0"
+                                            step="0.25" value="6.5">
+                                    </div>
+                                    <div class="col-md-5">
+                                        <label class="form-label small fw-semibold">Ngưỡng Lạm phát trần: <span
+                                                id="lbl-macro-inf-thresh"
+                                                class="text-danger fw-bold">5.0%</span></label>
+                                        <input type="range" class="form-range" id="macro-inf-thresh" min="2.0"
+                                            max="10.0" step="0.5" value="5.0">
+                                    </div>
+                                    <div class="col-md-2 text-end pt-3">
+                                        <button class="btn btn-outline-primary btn-sm" id="macro-btn-update-regimes">
+                                            Cập nhật
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="chart-container" style="position: relative; height: 350px;">
+                                    <canvas id="macroRegimesChart"></canvas>
+                                </div>
+
+                                <div class="row g-2 mt-3 text-center" id="macro-regime-counts-container">
+                                    <div class="col-md-3">
+                                        <div class="p-2 border rounded-3 bg-success bg-opacity-10 text-success small">
+                                            <strong>Lý tưởng:</strong> <span id="cnt-regime-ideal">12</span> năm
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div
+                                            class="p-2 border rounded-3 bg-warning bg-opacity-10 text-warning-emphasis small">
+                                            <strong>Tăng trưởng nóng:</strong> <span id="cnt-regime-hot">7</span> năm
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="p-2 border rounded-3 bg-danger bg-opacity-10 text-danger small">
+                                            <strong>Bất ổn / Đình lạm:</strong> <span id="cnt-regime-stag">4</span> năm
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="p-2 border rounded-3 bg-primary bg-opacity-10 text-primary small">
+                                            <strong>Giảm tốc:</strong> <span id="cnt-regime-slow">6</span> năm
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Macro Raw Data Table -->
+                <div class="card shadow-sm border-0 rounded-3">
+                    <div class="card-header bg-white py-3">
+                        <h3 class="card-title h6 mb-0 fw-bold">
+                            <i class="bi bi-file-earmark-spreadsheet text-secondary me-2"></i>Bảng Dữ Liệu Chi Tiết
+                            (1985–2024)
+                        </h3>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive" style="max-height: 320px;">
+                            <table class="table table-hover table-striped mb-0 font-monospace small"
+                                id="macro-data-table">
+                                <thead class="table-light sticky-top">
+                                    <tr>
+                                        <th>Năm</th>
+                                        <th>Tăng trưởng GDP (%)</th>
+                                        <th>Lạm phát (%)</th>
+                                        <th>Giai đoạn kinh tế</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Rendered dynamically by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Application JS -->
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
