@@ -30,6 +30,7 @@ Truy cập trên trình duyệt tại: **[http://localhost:8000](http://localhos
 - **Mô phỏng Canvas Real-time**: Trực quan hóa quỹ đạo hỗn loạn ngẫu nhiên của các hạt trong hộp kín với va chạm phản xạ đàn hồi và hiệu ứng vệt quỹ đạo hạt mẫu theo thời gian thực (60 FPS).
 - **Thanh điều khiển thông số**: Điều chỉnh số lượng hạt (10–200), nhiệt độ / tốc độ mô phỏng, bán kính hạt, tạm dừng / tiếp tục, đếm số lần va chạm.
 - **Video thực nghiệm**: Xem video `brownian_motion.mp4` kết xuất từ Python.
+- **Biểu đồ & Cơ sở toán học**: Biểu đồ Bình phương Độ dịch chuyển $r^2(t)$ cập nhật real-time kèm 4 chỉ số đo đạc trực tiếp và phương trình Einstein–Smoluchowski ($\langle r^2(t) \rangle = 4Dt$).
 - **Hướng dẫn quan sát**: Quỹ đạo zigzag, va chạm đàn hồi bảo toàn động lượng, hiện tượng khuếch tán Fick.
 
 ### 📈 Tab 2: Dashboard Phân tích Cổ phiếu ABC-23
@@ -79,13 +80,12 @@ website/
 │   └── video/
 │       └── brownian_motion.mp4
 ├── data/
-│   ├── abc-23.csv           # Dữ liệu cổ phiếu 365 ngày × 7 phiên
-│   ├── health.csv           # Dữ liệu sức khỏe & Cholesterol
-│   └── vietnam_gdp_inflation_1985_2024.csv
-├── artifacts/
-│   └── health_regression.joblib
-├── web1/                    # Thư mục gốc web 1 (vẫn lưu giữ nguyên vẹn)
-├── web2/                    # Thư mục gốc web 2 (vẫn lưu giữ nguyên vẹn)
-├── web3/                    # Thư mục gốc web 3 (vẫn lưu giữ nguyên vẹn)
-└── web4/                    # Thư mục gốc web 4 (vẫn lưu giữ nguyên vẹn)
+│   ├── abc-23.csv                         # Dữ liệu cổ phiếu 365 ngày × 7 phiên
+│   ├── health.csv                         # Dữ liệu sức khỏe & Cholesterol
+│   ├── vietnam_gdp_growth_1985_2024.csv   # Dữ liệu tăng trưởng GDP VN (1985–2024)
+│   ├── vietnam_inflation_1996_2024.csv    # Dữ liệu lạm phát VN (1996–2024)
+│   └── vietnam_gdp_inflation_1985_2024.csv # Dữ liệu vĩ mô tổng hợp VN
+└── artifacts/
+    ├── health_regression.joblib           # Mô hình hồi quy Cholesterol
+    └── linear_regression.joblib           # Mô hình hồi quy tuyến tính
 ```
