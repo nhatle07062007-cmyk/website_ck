@@ -78,107 +78,136 @@
             <!-- ======================================================= -->
             <div class="tab-pane fade show active" id="tab1-pane" role="tabpanel">
                 <div class="row g-4">
-                    <!-- Right: Recorded Video & Theory Guide -->
-                    <div class="col-lg-5">
-                        <div class="d-flex flex-column gap-4">
-                            <!-- Video Card -->
-                            <div class="card shadow-sm border-0 rounded-3">
-                                <div class="card-header bg-white py-3">
-                                    <h3 class="card-title h6 mb-0 fw-bold">
-                                        <i class="bi bi-camera-video-fill text-danger me-2"></i>Video Thực Nghiệm Mô
-                                        Phỏng
-                                    </h3>
-                                </div>
-                                <div class="card-body p-3">
-                                    <div class="ratio ratio-16x9 rounded-3 overflow-hidden bg-black shadow-sm">
-                                        <video controls playsinline preload="metadata" class="w-100 h-100">
-                                            <source src="/static/video/brownian_motion.mp4" type="video/mp4">
-                                            Trình duyệt không hỗ trợ thẻ video HTML5.
-                                        </video>
-                                    </div>
-                                    <small class="text-muted d-block mt-2 text-center">
-                                        File video mô phỏng kết xuất từ thư viện vật lý Python
-                                    </small>
-                                </div>
-                            </div>
-
-                            <!-- Observation Guide -->
-                            <div class="card shadow-sm border-0 rounded-3">
-                                <div class="card-header bg-white py-3">
-                                    <h3 class="card-title h6 mb-0 fw-bold">
-                                        <i class="bi bi-journal-text text-primary me-2"></i>Nguyên Lý Quan Sát Trọng Tâm
-                                    </h3>
-                                </div>
-                                <div class="card-body">
-                                    <ol class="list-group list-group-numbered list-group-flush small">
-                                        <li
-                                            class="list-group-item d-flex justify-content-between align-items-start px-0 border-0 mb-2">
-                                            <div class="ms-2 me-auto">
-                                                <div class="fw-bold text-dark">Quỹ đạo ngẫu nhiên (Random Walk)</div>
-                                                Từng hạt di chuyển hỗn loạn theo đường gấp khúc zigzag, hướng di chuyển
-                                                thay đổi liên tục do va chạm nhiệt ngẫu nhiên.
-                                            </div>
-                                        </li>
-                                        <li
-                                            class="list-group-item d-flex justify-content-between align-items-start px-0 border-0 mb-2">
-                                            <div class="ms-2 me-auto">
-                                                <div class="fw-bold text-dark">Va chạm đàn hồi thành hộp</div>
-                                                Các hạt phản xạ đối xứng khi chạm các cạnh biên của hộp kín và bảo toàn
-                                                động lượng tổng thể.
-                                            </div>
-                                        </li>
-                                        <li
-                                            class="list-group-item d-flex justify-content-between align-items-start px-0 border-0">
-                                            <div class="ms-2 me-auto">
-                                                <div class="fw-bold text-dark">Hiện tượng khuếch tán Fick</div>
-                                                Theo thời gian, mật độ phân bố của các hạt có xu hướng lan tỏa đều trong
-                                                toàn bộ thể tích không gian giới hạn.
-                                            </div>
-                                        </li>
-                                    </ol>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Bottom: Real-time MSD Chart & Einstein-Smoluchowski Equations -->
-                    <div class="col-lg-7">
+                    <!-- Row 1 Left: Interactive Canvas Simulation -->
+                    <div class="col-lg-8">
                         <div class="card shadow-sm border-0 rounded-3 h-100">
                             <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-                                <h3 class="card-title h6 mb-0 fw-bold">
-                                    <i class="bi bi-graph-up text-primary me-2"></i>Biểu Đồ Bình Phương Độ Dịch Chuyển (r²) Theo Thời Gian
-                                </h3>
-                                <span class="badge bg-primary-subtle text-primary border">Cập nhật Real-time</span>
+                                <h2 class="h6 mb-0 fw-bold text-slate-800">
+                                    <i class="bi bi-radioactive text-primary me-2"></i>Mô Phỏng Chuyển Động Brown Trong Hộp Kín (Real-time)
+                                </h2>
+                                <span class="badge bg-success-subtle text-success border border-success-subtle font-monospace" id="sim-status-badge">Đang chạy (60 FPS)</span>
                             </div>
-                            <div class="card-body">
-                                <div class="chart-container" style="position: relative; height: 220px;">
-                                    <canvas id="brownianMsdChart"></canvas>
+                            <div class="card-body p-3">
+                                <div class="canvas-wrapper rounded-3 bg-dark position-relative">
+                                    <canvas id="brownianCanvas" width="760" height="360" class="w-100 d-block"></canvas>
+                                    <div class="canvas-overlay position-absolute top-0 end-0 p-2 text-white font-monospace small bg-dark bg-opacity-50 rounded-bottom-start">
+                                        Va chạm: <span id="lbl-collision-count">0</span> | Hạt mẫu: <span class="text-danger">●</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
-                    <div class="col-lg-5">
+                    <!-- Row 1 Right: Controls & Live Telemetry -->
+                    <div class="col-lg-4">
+                        <div class="card shadow-sm border-0 rounded-3 h-100">
+                            <div class="card-header bg-white py-3">
+                                <h2 class="h6 mb-0 fw-bold text-slate-800">
+                                    <i class="bi bi-sliders text-primary me-2"></i>Điều Khiển & Đo Đạc Trực Tiếp
+                                </h2>
+                            </div>
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div class="d-flex flex-column gap-3">
+                                    <div>
+                                        <label class="form-label small fw-semibold mb-1">Số lượng hạt: <span id="val-particle-count" class="text-primary fw-bold">80</span></label>
+                                        <input type="range" class="form-range" id="slider-particle-count" min="10" max="200" value="80">
+                                    </div>
+                                    <div>
+                                        <label class="form-label small fw-semibold mb-1">Nhiệt độ / Tốc độ: <span id="val-sim-speed" class="text-primary fw-bold">1.5x</span></label>
+                                        <input type="range" class="form-range" id="slider-sim-speed" min="0.5" max="4.0" step="0.1" value="1.5">
+                                    </div>
+                                    <div>
+                                        <label class="form-label small fw-semibold mb-1">Bán kính hạt: <span id="val-particle-radius" class="text-primary fw-bold">4px</span></label>
+                                        <input type="range" class="form-range" id="slider-particle-radius" min="2" max="10" value="4">
+                                    </div>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" id="check-trace-path" checked>
+                                        <label class="form-check-label small" for="check-trace-path">Vẽ vệt quỹ đạo hạt mẫu</label>
+                                    </div>
+                                    <div class="d-flex gap-2">
+                                        <button class="btn btn-primary btn-sm flex-fill" id="btn-toggle-sim">
+                                            <i class="bi bi-pause-fill me-1" id="icon-sim-toggle"></i> Tạm dừng
+                                        </button>
+                                        <button class="btn btn-outline-secondary btn-sm flex-fill" id="btn-reset-sim">
+                                            <i class="bi bi-arrow-counterclockwise me-1"></i> Đặt lại
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- 4 Telemetry Cards -->
+                                <div class="row g-2 mt-3 pt-3 border-top">
+                                    <div class="col-6">
+                                        <div class="p-2 rounded-3 bg-light border text-center">
+                                            <div class="text-muted" style="font-size: 11px;">VA CHẠM THÀNH</div>
+                                            <div class="fw-bold text-dark font-monospace" id="sim-kpi-collisions">0</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 rounded-3 bg-light border text-center">
+                                            <div class="text-muted" style="font-size: 11px;">QUÃNG ĐƯỜNG (px)</div>
+                                            <div class="fw-bold text-primary font-monospace" id="sim-kpi-distance">0</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 rounded-3 bg-light border text-center">
+                                            <div class="text-muted" style="font-size: 11px;">DỊCH CHUYỂN r</div>
+                                            <div class="fw-bold text-success font-monospace" id="sim-kpi-displacement">0</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="p-2 rounded-3 bg-light border text-center">
+                                            <div class="text-muted" style="font-size: 11px;">MSD (r²)</div>
+                                            <div class="fw-bold text-danger font-monospace" id="sim-kpi-msd">0</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 Left: Video & Observation Guide -->
+                    <div class="col-lg-6">
                         <div class="card shadow-sm border-0 rounded-3 h-100">
                             <div class="card-header bg-white py-3">
                                 <h3 class="card-title h6 mb-0 fw-bold">
-                                    <i class="bi bi-mortarboard-fill text-success me-2"></i>Cơ Sở Toán Học (Einstein–Smoluchowski)
+                                    <i class="bi bi-camera-video-fill text-danger me-2"></i>Video Thực Nghiệm & Nguyên Lý Quan Sát
                                 </h3>
                             </div>
-                            <div class="card-body small">
-                                <div class="p-3 rounded-3 bg-light border mb-3">
-                                    <div class="fw-bold text-dark mb-1">1. Phương trình khuếch tán 2D:</div>
-                                    <code class="fs-6 text-primary">&lt;r²(t)&gt; = 4 · D · t</code>
-                                    <div class="text-muted mt-1">Bình phương độ dịch chuyển trung bình tăng tuyến tính theo thời gian <b>t</b>.</div>
+                            <div class="card-body">
+                                <div class="ratio ratio-16x9 rounded-3 overflow-hidden bg-black shadow-sm mb-3">
+                                    <video controls playsinline preload="metadata" class="w-100 h-100">
+                                        <source src="/static/video/brownian_motion.mp4" type="video/mp4">
+                                        Trình duyệt không hỗ trợ thẻ video HTML5.
+                                    </video>
                                 </div>
-                                <div class="p-3 rounded-3 bg-light border">
-                                    <div class="fw-bold text-dark mb-1">2. Hệ số khuếch tán Stokes–Einstein:</div>
-                                    <code class="fs-6 text-success">D = (k_B · T) / (6 · π · η · r)</code>
-                                    <ul class="mb-0 mt-2 ps-3 text-muted">
-                                        <li><b>T</b>: Nhiệt độ tuyệt đối (tăng tốc độ va chạm).</li>
-                                        <li><b>η</b>: Độ nhớt của môi trường chất lưu.</li>
-                                        <li><b>r</b>: Bán kính hạt bụi (hạt càng nhỏ khuếch tán càng nhanh).</li>
-                                    </ul>
+                                <div class="small text-muted">
+                                    <div class="mb-1"><strong class="text-dark">1. Quỹ đạo ngẫu nhiên:</strong> Hạt di chuyển zigzag hỗn loạn do va chạm nhiệt liên tục.</div>
+                                    <div class="mb-1"><strong class="text-dark">2. Va chạm đàn hồi:</strong> Phản xạ đối xứng khi chạm thành hộp, bảo toàn động lượng.</div>
+                                    <div><strong class="text-dark">3. Khuếch tán Fick:</strong> Mật độ hạt lan tỏa dần đều ra toàn bộ không gian hộp kín.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 Right: Real-time MSD Chart & Equations -->
+                    <div class="col-lg-6">
+                        <div class="card shadow-sm border-0 rounded-3 h-100">
+                            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                                <h3 class="card-title h6 mb-0 fw-bold">
+                                    <i class="bi bi-graph-up text-primary me-2"></i>Biểu Đồ Bình Phương Độ Dịch Chuyển r²(t)
+                                </h3>
+                                <span class="badge bg-primary-subtle text-primary border">Real-time</span>
+                            </div>
+                            <div class="card-body d-flex flex-column justify-content-between">
+                                <div class="chart-container mb-3" style="position: relative; height: 220px;">
+                                    <canvas id="brownianMsdChart"></canvas>
+                                </div>
+                                <div class="p-3 rounded-3 bg-light border small">
+                                    <div class="d-flex flex-wrap justify-content-between gap-2 mb-1">
+                                        <span><strong>Khuếch tán 2D:</strong> <code class="text-primary">&lt;r²(t)&gt; = 4·D·t</code></span>
+                                        <span><strong>Stokes–Einstein:</strong> <code class="text-success">D = (k_B·T) / (6·π·η·r)</code></span>
+                                    </div>
+                                    <div class="text-muted">Nhiệt độ <b>T</b> càng cao hoặc bán kính hạt <b>r</b> càng nhỏ thì hệ số khuếch tán <b>D</b> càng lớn.</div>
                                 </div>
                             </div>
                         </div>
