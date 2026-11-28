@@ -14,13 +14,13 @@ from scipy.stats import pearsonr, spearmanr
 
 app = FastAPI(title="Khoa học Dữ liệu & Ứng dụng Web Đa chức năng")
 
-# Mount static and templates
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
-
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 ARTIFACTS_DIR = BASE_DIR / "artifacts"
+
+# Mount static and templates
+app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
+templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 
 # ==============================================================================
 # 1. TẢI DỮ LIỆU & MÔ HÌNH TOÀN CỤC
@@ -82,7 +82,11 @@ health_df: Optional[pd.DataFrame] = None
 def init_health_data():
     global health_model_artifact, health_df
     if HEALTH_MODEL_PATH.exists():
-        health_model_artifact = joblib.load(HEALTH_MODEL_PATH)
+        try:
+            health_model_artifact = joblib.load(HEALTH_MODEL_PATH)
+        except Exception as e:
+            print(f"Warning: Could not load joblib model ({e}), using formula fallback.")
+            health_model_artifact = None
     health_csv = DATA_DIR / "health.csv"
     if health_csv.exists():
         health_df = pd.read_csv(health_csv)
@@ -107,13 +111,13 @@ init_macro_data()
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
     return templates.TemplateResponse(
-        "index.html",
-        {
-            "request": request,
+        request=request,
+        name="index.html",
+        context={
             "stock_count": len(stock_df) if stock_df is not None else 0,
             "has_health_model": health_model_artifact is not None,
             "macro_count": len(macro_df) if macro_df is not None else 0,
-        }
+        },
     )
 
 @app.get("/health")
