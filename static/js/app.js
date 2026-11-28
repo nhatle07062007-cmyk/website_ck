@@ -33,14 +33,14 @@ function initBrownianSimulation() {
         msdChart = new Chart(ctxMsd, {
             type: "line",
             data: {
-                labels: [],
+                labels: [0],
                 datasets: [{
                     label: "Bình phương độ dịch chuyển r² (px²)",
-                    data: [],
+                    data: [0],
                     borderColor: "#2563eb",
                     backgroundColor: "rgba(37, 99, 235, 0.1)",
                     borderWidth: 2,
-                    pointRadius: 0,
+                    pointRadius: 2,
                     fill: true,
                     tension: 0.2,
                 }]
@@ -52,7 +52,7 @@ function initBrownianSimulation() {
                 plugins: { legend: { display: false } },
                 scales: {
                     x: { title: { display: true, text: "Thời gian (khung hình)", font: { size: 10 } }, ticks: { maxTicksLimit: 8, font: { size: 9 } } },
-                    y: { title: { display: true, text: "r² (px²)", font: { size: 10 } }, ticks: { font: { size: 9 } } }
+                    y: { beginAtZero: true, title: { display: true, text: "r² (px²)", font: { size: 10 } }, ticks: { font: { size: 9 } } }
                 }
             }
         });
