@@ -140,6 +140,49 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Bottom: Real-time MSD Chart & Einstein-Smoluchowski Equations -->
+                    <div class="col-lg-7">
+                        <div class="card shadow-sm border-0 rounded-3 h-100">
+                            <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                                <h3 class="card-title h6 mb-0 fw-bold">
+                                    <i class="bi bi-graph-up text-primary me-2"></i>Biểu Đồ Bình Phương Độ Dịch Chuyển (r²) Theo Thời Gian
+                                </h3>
+                                <span class="badge bg-primary-subtle text-primary border">Cập nhật Real-time</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-container" style="position: relative; height: 220px;">
+                                    <canvas id="brownianMsdChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-5">
+                        <div class="card shadow-sm border-0 rounded-3 h-100">
+                            <div class="card-header bg-white py-3">
+                                <h3 class="card-title h6 mb-0 fw-bold">
+                                    <i class="bi bi-mortarboard-fill text-success me-2"></i>Cơ Sở Toán Học (Einstein–Smoluchowski)
+                                </h3>
+                            </div>
+                            <div class="card-body small">
+                                <div class="p-3 rounded-3 bg-light border mb-3">
+                                    <div class="fw-bold text-dark mb-1">1. Phương trình khuếch tán 2D:</div>
+                                    <code class="fs-6 text-primary">&lt;r²(t)&gt; = 4 · D · t</code>
+                                    <div class="text-muted mt-1">Bình phương độ dịch chuyển trung bình tăng tuyến tính theo thời gian <b>t</b>.</div>
+                                </div>
+                                <div class="p-3 rounded-3 bg-light border">
+                                    <div class="fw-bold text-dark mb-1">2. Hệ số khuếch tán Stokes–Einstein:</div>
+                                    <code class="fs-6 text-success">D = (k_B · T) / (6 · π · η · r)</code>
+                                    <ul class="mb-0 mt-2 ps-3 text-muted">
+                                        <li><b>T</b>: Nhiệt độ tuyệt đối (tăng tốc độ va chạm).</li>
+                                        <li><b>η</b>: Độ nhớt của môi trường chất lưu.</li>
+                                        <li><b>r</b>: Bán kính hạt bụi (hạt càng nhỏ khuếch tán càng nhanh).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
 

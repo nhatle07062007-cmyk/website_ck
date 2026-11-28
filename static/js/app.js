@@ -22,8 +22,41 @@ function initBrownianSimulation() {
     let animFrameId = null;
     let particles = [];
     let collisionCount = 0;
+    let totalDistance = 0;
+    let frameCounter = 0;
     let trail = [];
     const maxTrailLength = 300;
+    let msdChart = null;
+
+    const ctxMsd = document.getElementById("brownianMsdChart")?.getContext("2d");
+    if (ctxMsd) {
+        msdChart = new Chart(ctxMsd, {
+            type: "line",
+            data: {
+                labels: [],
+                datasets: [{
+                    label: "Bình phương độ dịch chuyển r² (px²)",
+                    data: [],
+                    borderColor: "#2563eb",
+                    backgroundColor: "rgba(37, 99, 235, 0.1)",
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    fill: true,
+                    tension: 0.2,
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { title: { display: true, text: "Thời gian (khung hình)", font: { size: 10 } }, ticks: { maxTicksLimit: 8, font: { size: 9 } } },
+                    y: { title: { display: true, text: "r² (px²)", font: { size: 10 } }, ticks: { font: { size: 9 } } }
+                }
+            }
+        });
+    }
 
     let particleCount = parseInt(document.getElementById("slider-particle-count")?.value || "80");
     let speedMultiplier = parseFloat(document.getElementById("slider-sim-speed")?.value || "1.5");
@@ -32,8 +65,15 @@ function initBrownianSimulation() {
 
     function resetSimulation() {
         collisionCount = 0;
+        totalDistance = 0;
+        frameCounter = 0;
         trail = [];
         particles = [];
+        if (msdChart) {
+            msdChart.data.labels = [];
+            msdChart.data.datasets[0].data = [];
+            msdChart.update();
+        }
         const w = canvas.width;
         const h = canvas.height;
 
@@ -66,6 +106,34 @@ function initBrownianSimulation() {
     function updateStats() {
         const lblColl = document.getElementById("lbl-collision-count");
         if (lblColl) lblColl.textContent = collisionCount;
+
+        const kpiColl = document.getElementById("sim-kpi-collisions");
+        if (kpiColl) kpiColl.textContent = collisionCount.toLocaleString("vi-VN");
+
+        if (particles.length > 0) {
+            const p0 = particles[0];
+            const dx = p0.x - canvas.width / 2;
+            const dy = p0.y - canvas.height / 2;
+            const r2 = dx * dx + dy * dy;
+            const r = Math.sqrt(r2);
+
+            const kpiDist = document.getElementById("sim-kpi-distance");
+            const kpiDisp = document.getElementById("sim-kpi-displacement");
+            const kpiMsd = document.getElementById("sim-kpi-msd");
+            if (kpiDist) kpiDist.textContent = Math.round(totalDistance).toLocaleString("vi-VN");
+            if (kpiDisp) kpiDisp.textContent = Math.round(r).toLocaleString("vi-VN");
+            if (kpiMsd) kpiMsd.textContent = Math.round(r2).toLocaleString("vi-VN");
+
+            if (msdChart && frameCounter % 15 === 0) {
+                msdChart.data.labels.push(frameCounter);
+                msdChart.data.datasets[0].data.push(Math.round(r2));
+                if (msdChart.data.labels.length > 60) {
+                    msdChart.data.labels.shift();
+                    msdChart.data.datasets[0].data.shift();
+                }
+                msdChart.update("none");
+            }
+        }
     }
 
     function step() {
@@ -93,10 +161,16 @@ function initBrownianSimulation() {
         }
 
         // Cập nhật toạ độ và va chạm
+        frameCounter++;
         for (let i = 0; i < particles.length; i++) {
             const p = particles[i];
-            p.x += p.vx * speedMultiplier;
-            p.y += p.vy * speedMultiplier;
+            const stepX = p.vx * speedMultiplier;
+            const stepY = p.vy * speedMultiplier;
+            p.x += stepX;
+            p.y += stepY;
+            if (p.isTracked) {
+                totalDistance += Math.sqrt(stepX * stepX + stepY * stepY);
+            }
 
             // Va chạm thành hộp (phản xạ đàn hồi hoàn hảo)
             if (p.x - p.radius <= 0) {
